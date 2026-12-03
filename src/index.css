@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@layer base {
+  html {
+    background-color: #F8F9FB;
+    color: #52525B;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F8F9FB;
+    color: #52525B;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.03);
+  }
+}
+
+@keyframes sculptFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-1.2%, 1.5%, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes dataWaveLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-25%, 6px, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes dataWaveRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-25%, -6px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes auroraFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1200;
+  }
+}
+
+@keyframes auroraFlowReverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 1000;
+  }
+}
+
+.ambient-drift {
+  animation: driftSlow 22s ease-in-out infinite;
+}
+
+.ambient-sculpt {
+  animation: sculptFloat 28s ease-in-out infinite;
+}
+
+.data-wave-left {
+  animation: dataWaveLeft 38s linear infinite;
+}
+
+.data-wave-right {
+  animation: dataWaveRight 44s linear infinite;
+}
+
+.aurora-flow {
+  animation: auroraFlow 14s linear infinite;
+}
+
+.aurora-flow-reverse {
+  animation: auroraFlowReverse 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-drift,
+  .ambient-sculpt,
+  .data-wave-left,
+  .data-wave-right,
+  .aurora-flow,
+  .aurora-flow-reverse {
+    animation: none;
+  }
+}
